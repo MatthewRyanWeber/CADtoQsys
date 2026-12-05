@@ -64,8 +64,8 @@ card channels left for you to wire). QIO expanders and the CDN64 are listed in t
 Every firm draws AV systems its own way: how devices and ports are labelled, how wires, connectors and off-sheet links are
 drawn, and which program draws them (AutoCAD, Revit, Vectorworks ConnectCAD, D-Tools, Visio...). There is no single correct
 style. The AVIXA documentation standard, ANSI/AVIXA D401.01:2023 *Documentation Requirements for Audiovisual Systems*, sets out
-which documents a project must deliver, not how they are drawn: it accepts all methods and naming conventions suitable to the
-parties involved. So every firm's naming conventions are equally valid.
+a framework for deciding which documents an AV project needs, who makes them and how their delivery is tracked. It does not
+set a drawing format or naming scheme. So every firm's way of drawing is equally valid.
 
 CADtoQsys does not learn from drawings by itself. Its reading rules were developed and tested on the drawings listed under
 *Testing status*. On a style it has not seen it can miss part of the wiring. When that happens the **What I Read** report
@@ -79,16 +79,17 @@ Every job folder now has two extra files in **Reports**:
 
 - **What I Read.pdf**: your drawing, marked up. **Green** = it read it. **Orange** = it read it but does not know what the
   device is. **Red** = it did not read it. Every orange and red item has a number.
-- **Fix Sheet.csv**: opens in Excel, with the same numbers. Fill in only what is wrong: the right make and model of a device, the
-  right Core channel, what a loose wire really connects to, or "yes" to ignore something.
+- **Fix Sheet.csv**: the same numbered items, for Excel if you prefer it.
 
-Then type the name of the company that drew the drawing in **Drawing style** and press **Learn my fixes**. CADtoQsys remembers
-your fixes for that company and runs the drawing again by itself. The next drawing from the same company, run with the same
-Drawing style, gets the same fixes automatically.
+Press **Review & fix** after a run. It shows each item with a picture of that spot on the drawing; pick the right make and
+model, Core channel or wire end from the lists, and answer only what is wrong. Answering one speaker can answer all of them
+(SP-1 to SP-12). Press **Save & run again**: CADtoQsys remembers your answers and runs the drawing again by itself. Later
+drawings get the same fixes automatically. One drawing style, **My company**, is ready to use; add another only for a second
+drafting company.
 
-Have old jobs? Press **Add past job** and give it an old drawing plus the finished `.qsys` that was built from it. It compares
-the two and learns what that company calls its Core and other Q-SYS devices, and (after two jobs agree) which Core channel
-each drawn port really used.
+Have old jobs? Press **Teach from past jobs**, pick the folder that holds them, and it pairs each drawing with its finished
+`.qsys` by itself. It compares them and learns what your company calls its Core and other Q-SYS devices, and (after two jobs
+agree) which Core channel each drawn port really used.
 
 It only learns what you teach it, only into the drawing style you pick, and it never adds a device or wire that is not on the
 drawing or in your fixes. Every change a style makes is listed in the Decisions report. Styles are kept in
@@ -170,6 +171,8 @@ CADtoQsys.exe "C:\Drawings\Room 101.dwg" "C:\Work\Room101" --title "Room 101"
 
 ## Documentation
 
+- **[Training CADtoQsys on your drawings](docs/TRAINING.md)**: why it has to be trained, how training works, examples with
+  pictures of the app and the fix sheet in Excel.
 - **[User Guide](docs/USER_GUIDE.md)**: install, first run, the job folder, the What I Read report, the fix sheet, teaching it
   your drawings, what each check means, troubleshooting.
 - **[How CADtoQsys works](docs/HOW_IT_WORKS.md)**: the pipeline step by step, the drawing readers, the working files, the

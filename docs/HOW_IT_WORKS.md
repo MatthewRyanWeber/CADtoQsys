@@ -182,8 +182,11 @@ from the same list, so the numbers always match.
 - `CADtoQsys.py` is the launcher. With no arguments it opens the window (`gui.py`). Given `tools\x.py args` it runs that tool.
   Anything else runs `pipeline.py`. In the exe every step's subprocess is the exe itself running a tool script.
 - `gui.py` (tkinter) starts the pipeline as a subprocess and follows its `== n step` and `.. ` progress lines. Step times are
-  learned in `%LOCALAPPDATA%\CADtoQsys\timings.json` for the estimate. **Add past job** runs `style_profile.py train`;
-  **Learn my fixes** runs `learn-corrections` and then the job again with `--style`.
+  learned in `%LOCALAPPDATA%\CADtoQsys\timings.json` for the estimate. **Teach from past jobs** (`teach.py PastJobsWindow`, pairs
+  found by `find_pairs`) runs `style_profile.py train`; **Review & fix** (`teach.py ReviewWindow`) gets its items from
+  `read_report.py --items-json` (audio items ranked first), writes the answers as a fix sheet CSV in the work folder, runs
+  `learn-corrections` and then the job again with `--style`. The default style is `My company`; `--style` is passed only
+  once its file exists.
 - `CADtoQsys-onefile.spec` builds `dist\CADtoQsys.exe` with PyInstaller, and `build.bat` builds the console version.
 
 ## 11. Every file in tools/

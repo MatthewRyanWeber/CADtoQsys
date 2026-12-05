@@ -56,7 +56,7 @@ Sources: rules marked **Matt** are project policy; rules marked **QSC** come fro
 
 ## 5a. Teaching it a company's drawings
 
-- **R17 Drawing styles (Matt).** Every firm draws its own way (ANSI/AVIXA D401.01:2023 accepts any naming convention), so a firm's own rules can be kept in a *drawing style* and applied to the reading before step 2. A style learns from:
+- **R17 Drawing styles (Matt).** Every firm draws its own way (ANSI/AVIXA D401.01:2023 sets which documents a project needs, not a drawing format or naming scheme), so a firm's own rules can be kept in a *drawing style* and applied to the reading before step 2. A style learns from:
   - **past jobs** (a drawing + the finished .qsys built from it): the name the firm gives its Core and other Q-SYS devices (used after 1 job); which Core channel each drawn Core port really used (used once 2 past jobs agree, because a channel move can belong to one job only);
   - **the fix sheet** the user fills in from the *What I Read* report: a device's make and model, devices to ignore, a Core port's real channel (company rules, used on every later drawing, at once), and what an open wire end really connects to (kept for that one drawing, used whenever it is run again).
   Every change a style makes is listed in the Decisions report. A style never invents a device or a wire that is not on the drawing or in the user's fixes.

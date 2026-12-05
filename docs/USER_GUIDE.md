@@ -10,7 +10,7 @@ or anything about how the program works inside. For that, see [How CADtoQsys wor
 3. [Your first run](#3-your-first-run)
 4. [The job folder](#4-the-job-folder)
 5. [Reading the What I Read report](#5-reading-the-what-i-read-report)
-6. [Fixing what it got wrong: the fix sheet](#6-fixing-what-it-got-wrong-the-fix-sheet)
+6. [Fixing what it got wrong: Review & fix](#6-fixing-what-it-got-wrong-review--fix)
 7. [Teaching it your company's drawings](#7-teaching-it-your-companys-drawings)
 8. [The checks, and what a FAIL means](#8-the-checks-and-what-a-fail-means)
 9. [Before you use a design on a real system](#9-before-you-use-a-design-on-a-real-system)
@@ -50,7 +50,7 @@ tells you before anything runs.
      command line option `--pages 5,6`.
 2. **Destination folder**: where the job folder goes (the Desktop by default).
 3. **Job title** (optional): the job folder and the reports are named after it.
-4. **Drawing style**: leave it on *(none)* the first time. See [section 7](#7-teaching-it-your-companys-drawings).
+4. **Drawing style**: leave it on **My company**. It starts empty and learns from your fixes. See [section 7](#7-teaching-it-your-companys-drawings).
 5. **Live Emulate check**: leave it ticked if Q-SYS Designer is installed. It starts Designer by itself, runs the design and
    reads it back. Untick it to save about a minute.
 6. Press **Run**. The window shows which step is running and about how long is left. A job takes about 45 seconds to
@@ -90,61 +90,71 @@ What matters is **audio devices and Core ports**. If a mic, speaker, amplifier o
 For drawings read by the block reader, the report has the numbered list only and no marks on the drawing. That reader
 does not record where things sit on the sheet.
 
-## 6. Fixing what it got wrong: the fix sheet
+## 6. Fixing what it got wrong: Review & fix
 
-Open `<job> - Fix Sheet.csv` in Excel. There is one row per numbered item, with the same numbers as the report. **Fill in only
-the rows that are wrong**, and only the columns that apply:
+After a run, press **Review & fix...**. A window lists every numbered item from the What I Read report. Audio items come first
+(the Core's ports, amplifiers, speakers, mics and their wires). Tick **Show all** to see video, network and loose labels too.
 
-| Row kind | Fill in | Example |
+Click an item. On the right you see **that spot on the drawing**, circled in red, what CADtoQsys read there, and the question
+to answer. **Answer only the items that are wrong**; leave the rest.
+
+| Item | What you answer | Example |
 |---|---|---|
-| **Device** | `Correct make` + `Correct model`, or `yes` in `Ignore (yes)` | `Shure` / `MXA920`, or `yes` for a TV |
-| **Core port** | `Correct Core channel` | `Mic/Line In 7`, `Line Out 2`, `Flex 3`, `none` |
-| **Open wire end** | `Connects to (device / port)`, or `yes` in `Ignore (yes)` | `AMP-1 / IN 1` |
-| **Not read** | normally leave it. If it belongs to a device, fix that device's row |  |
+| **Device** | pick the make and model from the lists (or type them), or tick *ignore* | `Shure` / `MXA920`, or ignore a TV |
+| **Core port** | the real Core channel, from the list | `Mic/Line In 7`, `Line Out 2`, `none` |
+| **Open wire end** | where the wire really goes: start typing a device name to narrow the list | `SP-3 / IN` |
+| **Not read** | nothing: if it belongs to a device, fix that device instead | |
 
-Save the file (keep it as CSV), then in CADtoQsys:
+**Same for every SP-...**: when you answer one speaker (or mic, or amp), this box is ticked for you, so the same make and model
+goes to every device with the same tag on the drawing (SP-1 to SP-12 in one go). Untick it to answer only that one.
 
-1. In **Drawing style**, type the name of the company that drew the drawing (for example `Smith Engineering`), or pick it if
-   it is already there.
-2. Press **Learn my fixes...** and choose the fix sheet. It learns your fixes and **runs the drawing again by itself**. The
-   new What I Read report should have fewer red items.
+Press **Save & run again**. It learns your answers and **runs the drawing again by itself**. The new What I Read report should
+have fewer red items. Press Review & fix again for anything left.
 
-What happens to each fix:
+What happens to each answer:
 
-- **Devices, ignores and Core channels** become rules for that company's drawings. Every later drawing from the same company,
-  run with the same Drawing style, gets them automatically.
-- **Open wire end fixes** apply to that one drawing only, because a wire belongs to one drawing. They are kept and used every
-  time that drawing is run again with that style.
+- **Devices, ignores and Core channels** become rules for your company's drawings. Every later drawing run with the same
+  Drawing style gets them automatically.
+- **Wire answers** apply to that one drawing only, because a wire belongs to one drawing. They are used every time that drawing
+  is run again.
 
-Every change your fixes make is listed in the Decisions report (rule R17), so you can always see why a design looks the way it
-does.
+Every change your answers make is listed in the Decisions report (rule R17), marked *set by you*.
+
+**Prefer Excel?** `Reports\<job> - Fix Sheet.csv` has the same items with the same numbers. Fill in the wrong rows, then in
+Review & fix press **Use a fix sheet from Excel instead...** and pick the file.
 
 ## 7. Teaching it your company's drawings
 
 Every drafting company draws its own way: device names, port labels, how wires and off-sheet links are drawn. The AVIXA
-documentation standard (ANSI/AVIXA D401.01:2023) accepts any naming convention, so no style is "the right one". CADtoQsys
+documentation standard (ANSI/AVIXA D401.01:2023) is a framework for which documents a project needs, not a drawing format,
+so no style is "the right one". CADtoQsys
 handles this with **drawing styles**. A drawing style is what it has learned about one company's drawings.
+
+Most people only need the one style that is already there, **My company**. Add another (type a new name in **Drawing
+style**) only if you get drawings from a second drafting company that draws differently.
 
 There are two ways to teach a style:
 
-**A. Your fixes** (section 6). Each fix sheet you fill in teaches the style.
+**A. Your answers in Review & fix** (section 6). Each time you save, the style learns.
 
-**B. Past jobs** (fastest when you have finished designs). If you have old drawings *and* the finished `.qsys` someone built
-from each of them:
+**B. Past jobs** (fastest when you have finished designs). Old drawings *and* the finished `.qsys` someone built from each:
 
-1. Type the company's name in **Drawing style**.
-2. Press **Add past job...**, pick the drawing, then the finished `.qsys`. For a PDF, give the pages with the audio schematic.
-3. It reads the drawing, compares it with the finished design and learns:
+1. Press **Teach from past jobs...**.
+2. Press **Add a folder of jobs...** and pick the folder that holds your old jobs. Each job folder that has a drawing and a
+   `.qsys` becomes one row: it pairs them by itself (a `.dwg` is preferred over a PDF; the newest `.qsys` is used).
+   **Add one job...** picks a drawing and a `.qsys` by hand.
+3. Check the list. Double-click a row to change its drawing or `.qsys`, or for a PDF the pages with the audio schematic.
+4. Press **Teach from N job(s)**. Each job is read like a new drawing (about a minute each) and compared with its finished
+   design. It learns:
    - what the company calls its Core and other Q-SYS devices (for example `DSP` = Core 110f, `AUDIO AMP #2` = CX-Q 4K4).
      Used after **one** past job.
    - which Core channel each drawn port really went to. Used once **two** past jobs agree, because one job can be an
      exception.
-4. Repeat for more past jobs. The more you add, the more it knows.
 
-Then pick that style in **Drawing style** before you press **Run** on a new drawing from the same company.
+The style is selected for you when it finishes: press **Run** on a new drawing.
 
-Styles are kept on your PC in `%LOCALAPPDATA%\CADtoQsys\styles\` (one `.json` file per company). To share a style with a
-colleague, copy that file to the same folder on their PC.
+Styles are kept on your PC in `%LOCALAPPDATA%\CADtoQsys\styles\` (one `.json` file per style). To share one with a colleague,
+copy that file to the same folder on their PC.
 
 ## 8. The checks, and what a FAIL means
 
@@ -176,15 +186,15 @@ What I Read report is for.
 |---|---|
 | "ODA File Converter not found" | install it to its default folder, then Run again |
 | "Q-SYS Designer not found" | install Designer 10.5 to its default folder, or untick Live Emulate |
-| Design not empty FAILs | the drawing style is new to it: open What I Read, fill in the fix sheet, Learn my fixes |
+| Design not empty FAILs | the drawing style is new to it: press Review & fix and answer the audio items |
 | Most of the drawing is red | the PDF pages may be wrong (`--pages`), or the drawing is a floor plan, not a signal-flow diagram |
 | "NOT UPDATED (open in another program)" | close the PDF or the design in the other program, then Run again |
-| Wrong Core model | fix the Core's Device row in the fix sheet (make `Q-SYS`, model for example `Core 110f`) |
+| Wrong Core model | Review & fix: pick the Core's Device item, make `Q-SYS`, model for example `Core 110f` |
 | A step says it is taking longer than usual | large drawings take longer. It is still working |
 
 ## 11. Questions people ask
 
-**Does it learn by itself?** No. It only learns what you teach it with fix sheets and past jobs, and only into the drawing style
+**Does it learn by itself?** No. It only learns what you teach it in Review & fix and from past jobs, and only into the drawing style
 you pick. Without a style it reads every drawing the same way.
 
 **Can it get a design wrong without telling me?** It can only build what it read, and the What I Read report shows what it read.
