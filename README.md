@@ -1,8 +1,48 @@
 # CADtoQsys
 
+**Turns an AV system drawing into a working Q-SYS Designer design.** Give it the signal-flow drawing for a job (`.dwg`,
+`.dxf`, or a PDF bid set) and it builds the `.qsys` design file, checks it eight ways (including running it in Designer's
+Emulate mode), and makes a job folder with the design and reports on what it read, what it decided, and what is left for
+you to do.
+
+Windows 11. Runs on your PC: nothing is uploaded, and nothing is ever sent to a real Core.
+
 ## [⬇ Download the Windows 11 app: CADtoQsys.exe](https://github.com/MatthewRyanWeber/CADtoQsys/raw/main/Windows11/CADtoQsys.exe)
 
-It is in the **[Windows11](Windows11)** folder. One file: double-click it, pick the drawing and the destination folder, press Run.
+## Quick start (first time)
+
+1. **Install Q-SYS Designer 10.5** from QSC (qsys.com), if it is not on your PC yet. CADtoQsys uses Designer's own code to
+   build and check the design.
+2. **Install ODA File Converter** (free, **[download](https://www.opendesign.com/guestfiles/oda_file_converter)**) to its
+   default folder. Only `.dwg` drawings need it.
+3. **Download `CADtoQsys.exe`** (link above) and double-click it. There is nothing to install or unzip. If Windows says
+   *"Windows protected your PC"*, click **More info**, then **Run anyway** (the exe is not code-signed).
+4. **Source drawing**: press **Browse...** and pick your drawing. **Destination folder**: where the job folder should go.
+   Leave everything else as it is.
+5. Press **Run**. A job usually takes 45 seconds to 2 minutes. A very large set takes longer (the 212-page set in the
+   video below took about 8 minutes).
+6. When it says **Done**, press **Open job folder**, open **Reports**, and read **Summary.pdf** first.
+
+Then read the **[User Guide](docs/USER_GUIDE.md)**: it explains every box in the window, every report and every check, and
+what to do when something goes wrong. New to some of the words? See [Words used in the guide](docs/USER_GUIDE.md#12-words-used-in-this-guide).
+
+### Which drawings work
+
+- A **signal-flow (line) diagram**: boxes for the devices, lines for the wires, labels on the ports. A floor plan or rack
+  elevation on its own is not enough.
+- The system on the drawing has a **Q-SYS Core**. If it cannot find one, it stops and says where to look.
+- Any drafting style (see *Drawing styles it can read* below). On drawings from a company it has not seen before, expect to
+  answer some items in **Review & fix** the first time; it remembers the answers for the next drawing.
+
+### What is left for you
+
+CADtoQsys builds only what is on the drawing, and it never adds a device or a wire that is not there. You still:
+
+- set the gains on site (every input and gain starts at 0 dB);
+- fill in the touch-screen pages (each TSC gets a blank UCI) and wire the pins of QIO control expanders;
+- add a CDN64 in Designer, if the drawing has one;
+- deal with every item in the **Issues** report (wire ends it could not follow, licenses, Core names);
+- run **Check Design** in Q-SYS Designer before loading the design onto a real Core.
 
 ## Videos
 
@@ -11,25 +51,14 @@ It is in the **[Windows11](Windows11)** folder. One file: double-click it, pick 
 - **[Training (3:31)](docs/videos/CADtoQsys-Training.mp4)**: from the drawing to the finished design: a run on a PDF bid set, Review & fix (naming a device, connecting a wire), Save & run again, What Changed, Teach from past jobs, and the design open in Q-SYS Designer.
 - **[Start to finish, largest drawing (9:00)](docs/videos/CADtoQsys-Start-to-finish.mp4)**: one run, in real time, on a 212-page courthouse bid set with 6 Q-SYS Cores: no pages picked, every Core passes all 8 checks including the live Emulate check, then the reports and the design open in Q-SYS Designer.
 
-## Before you run it: install these first
-
-CADtoQsys will not run until these two programs are installed. It checks for both when you press **Run** and tells you which one is missing.
-
-1. **Q-SYS Designer 10.5** (from QSC, qsys.com). CADtoQsys uses Designer's own code to build and check the `.qsys`. It finds Designer by itself (Windows records where it was installed). If you installed it somewhere unusual, press **Browse...** next to **Q-SYS Designer folder** in the window and pick the folder that holds `Q-Sys Designer.exe`; it is remembered on this PC.
-2. **ODA File Converter** (free from the Open Design Alliance): **[download](https://www.opendesign.com/guestfiles/oda_file_converter)** and install it to its default folder (for example `C:\Program Files\ODA\ODAFileConverter 27.10.0`). It converts `.dwg` drawings so they can be read. You don't need to add it to PATH: CADtoQsys finds it in that folder. Only `.dwg` drawings need it; `.dxf` and `.pdf` drawings don't.
-
-Turns an AV system drawing (DWG / DXF, or a PDF drawing set) into a finished **Q-SYS Designer** design file (`.qsys`),
-checks it, and writes a job folder with the design and documents explaining every decision and every problem found.
+## How it works
 
 1. **Review**: reads the drawing (device title boxes, ports, every wire followed end to end) and lists what is wrong with it.
 2. **Resolve**: turns the drawing into a plan by written rules (Core, I/O, Dante, mics, zones, far end, echo cancelling). Every choice is logged with its rule.
 3. **Generate**: builds the `.qsys` with Q-SYS Designer's own program code (not a template).
-4. **Check**: eight checks, including a check that the design is not empty, loading the file with Designer's loader and a live run in Designer Emulate read back over QRC.
-5. **Report**: Decisions and Issues PDFs.
+4. **Check**: eight checks, including a check that the design is not empty, loading the file with Designer's loader and a live run in Designer's Emulate mode, read back to confirm it works as planned.
+5. **Report**: Summary, What I Read, Issues and Decisions PDFs (and What Changed when a job runs again).
 6. **Deliver**: a job folder (default: Desktop) with `Source Drawings`, `Q-SYS Design` and `Reports`. Reports includes the Pipeline Rules and the QSC Best Practice Reference.
-
-**Start here: [CADtoQsys Guide and Validation (PDF)](docs/CADtoQsys%20Guide%20and%20Validation.pdf)**: how the program and its
-rules work, what goes in the job folder, and the four drawings it has been validated on, with pictures.
 
 The rules are in [`docs/pipeline_rules.md`](docs/pipeline_rules.md); the QSC rules they draw on, each with its source, are in
 [`docs/qsys_best_practice_rules.md`](docs/qsys_best_practice_rules.md).
@@ -144,11 +173,11 @@ nothing to install, nothing to unzip. Double-click it:
 
 **Run a folder...** runs every drawing in a folder, unattended, each with its own job folder in the destination. `CADtoQsys batch.csv` in the destination lists each drawing with its result and, for one that stopped, how to fix it. Run the same folder again to redo only the drawings that did not finish.
 
-When you press Run the window shows **Starting...** with an **estimated time**, then which of the 12 steps is running, the elapsed time and about how long is left. Step 1 (reading the drawing) is estimated from the drawing's file size. The estimate improves with every finished run on your PC. If a step runs well past its estimate, the window says it is still working. In testing a job took 45 seconds to 2 minutes with the live Emulate check.
+When you press Run the window shows **Starting...** with an **estimated time**, then which of the 13 steps is running (12 without the live check), the elapsed time and about how long is left. Step 1 (reading the drawing) is estimated from the drawing's file size. The estimate improves with every finished run on your PC. If a step runs well past its estimate, the window says it is still working. In testing a job took 45 seconds to 2 minutes with the live Emulate check.
 
 ![CADtoQsys window, filled in](docs/screenshots/1-app-filled-in.png)
 
-![Finished run: all 7 checks PASS](docs/screenshots/2-app-done-7-of-7-pass.png)
+![Finished run: every check PASS (v1.1 screenshot: v1.1 had seven checks, v1.2 has eight)](docs/screenshots/2-app-done-7-of-7-pass.png)
 
 The job folder it makes, with the design, the documents and the rules:
 
@@ -170,10 +199,10 @@ The generated `.qsys` opened in Q-SYS Designer 10.5.2:
 
 Screenshots are from a test run of `CADtoQsys.exe` v1.1 on Windows 11 (2026-12-02) on a real AV drawing, renamed Job 1.
 
-## Command line
+## Command line (advanced)
 
-The same exe also runs from the command line (it then shows no window and prints nothing; the results are in the job folder).
-For console output use the one-folder build (`build.bat`) or run from source.
+You do not need this to use CADtoQsys: the window does everything. The same exe also runs from the command line (it then
+shows no window and prints nothing; the results are in the job folder).
 
 ```
 CADtoQsys.exe "C:\Drawings\Room 101.dwg" "C:\Work\Room101" --title "Room 101"
@@ -202,14 +231,16 @@ CADtoQsys.exe tools\batch.py "C:\Drawings\Bid set" "C:\Jobs" --no-live [--style 
 
 ## Documentation
 
+- **[User Guide](docs/USER_GUIDE.md)**: start here. Install, first run, the job folder, the What I Read report, the fix
+  sheet, teaching it your drawings, what each check means, troubleshooting, and the words used.
 - **[Training CADtoQsys on your drawings](docs/TRAINING.md)**: why it has to be trained, how training works, examples with
   pictures of the app and the fix sheet in Excel.
-- **[User Guide](docs/USER_GUIDE.md)**: install, first run, the job folder, the What I Read report, the fix sheet, teaching it
-  your drawings, what each check means, troubleshooting.
-- **[How CADtoQsys works](docs/HOW_IT_WORKS.md)**: the pipeline step by step, the drawing readers, the working files, the
+- **[How CADtoQsys works](docs/HOW_IT_WORKS.md)** (technical): the pipeline step by step, the drawing readers, the working files, the
   device catalog, how the `.qsys` is built, drawing styles, every file in `tools/`, and how to extend it.
 - **[Pipeline rules](docs/pipeline_rules.md)**: every rule behind every decision (also in each job folder as a PDF).
 - **[QSC best practice rules](docs/qsys_best_practice_rules.md)**: the QSC rules it checks, with sources.
+- **[Guide and Validation (PDF)](docs/CADtoQsys%20Guide%20and%20Validation.pdf)**: the first write-up (v1.0, 2 December 2026),
+  with the four drawings it was first validated on. Kept for the record; the User Guide above is current.
 
 Style learning from the command line (training and teaching):
 
@@ -219,7 +250,7 @@ CADtoQsys.exe tools\style_profile.py learn-corrections "Smith Engineering" "Job 
 CADtoQsys.exe tools\style_profile.py show "Smith Engineering"
 ```
 
-## Other tools
+## Other tools (advanced)
 
 - `tools\qrc_read.py <core-ip>`: read status and every gain, mute and meter of a running design (read only).
 - `tools\emulate_check.py <work_dir>\pipeline [host] [user] [password]`: check a running design against its plan (read only).

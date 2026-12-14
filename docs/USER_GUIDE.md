@@ -16,6 +16,7 @@ or anything about how the program works inside. For that, see [How CADtoQsys wor
 9. [Before you use a design on a real system](#9-before-you-use-a-design-on-a-real-system)
 10. [Troubleshooting](#10-troubleshooting)
 11. [Questions people ask](#11-questions-people-ask)
+12. [Words used in this guide](#12-words-used-in-this-guide)
 
 ---
 
@@ -32,6 +33,10 @@ You give it an AV system drawing: a `.dwg`, `.dxf` or `.pdf` signal-flow (line) 
 
 It does not send anything to a real Core. Nothing leaves your PC.
 
+**What drawing it needs:** a signal-flow (line) diagram, meaning boxes for the devices, lines for the wires and labels on
+the ports, for a system with a **Q-SYS Core**. A floor plan or rack elevation on its own is not enough. For a PDF bid set you
+can give it the whole set: it finds the signal-flow pages itself.
+
 ## 2. Install
 
 | You need | Why | Where |
@@ -42,6 +47,9 @@ It does not send anything to a real Core. Nothing leaves your PC.
 
 Then download `CADtoQsys.exe` (one file, nothing to unzip) and double-click it. If ODA or Designer is missing, the window
 tells you before anything runs.
+
+The first time, Windows may say *"Windows protected your PC"*, because the exe is not code-signed. Click **More info**, then
+**Run anyway**.
 
 ## 3. Your first run
 
@@ -224,3 +232,22 @@ drawing or in your fixes.
 **Does anything go on the internet?** No.
 
 **Which equipment can it build?** See *Q-SYS equipment it builds* in the README.
+
+## 12. Words used in this guide
+
+| Word | Means |
+|---|---|
+| **Signal-flow drawing** (line diagram) | the drawing that shows every device as a box and every cable as a line between ports. This is what CADtoQsys reads |
+| **Q-SYS Core** | the QSC processor that runs the audio design (for example Core 110f, Core Nano, Core 8 Flex) |
+| **Q-SYS Designer** | QSC's free program for making and loading Q-SYS designs |
+| **`.qsys` file** | a Q-SYS Designer design. CADtoQsys makes one per Core |
+| **Emulate** | a Designer mode that runs a design on your PC with no Core connected. The live check uses it |
+| **AEC** | acoustic echo cancelling: stops people on a call (Teams, Zoom, a codec) from hearing themselves |
+| **Far end** | the other side of a call |
+| **Dante / AES67** | ways of sending audio over the network between devices from different makers |
+| **Q-LAN** | QSC's own network audio between Q-SYS devices (for example a Core and a CX-Q amplifier) |
+| **UCI** | a touch-screen control page in Q-SYS |
+| **Job folder** | the folder a run makes: Source Drawings, Q-SYS Design and Reports |
+| **Open wire end** | a wire end on the drawing that it could not follow to a port. Red in What I Read, listed in Issues |
+| **Drawing style** | what CADtoQsys has learned about one company's drawings. Most people need only **My company** |
+| **Rule R17** | the rule in the Decisions report that lists every change made by your answers and past jobs |

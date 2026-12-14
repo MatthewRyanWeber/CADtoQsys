@@ -4,6 +4,9 @@ Technical reference for anyone who reads, maintains or extends the code. For run
 [User Guide](USER_GUIDE.md). Every rule the program follows is in [pipeline_rules.md](pipeline_rules.md), and the QSC rules it
 checks, with their sources, are in [qsys_best_practice_rules.md](qsys_best_practice_rules.md).
 
+The source code is not published on GitHub. The `tools/` file names and `python tools/...` commands on this page refer to
+the source and are here to explain how the program works inside.
+
 **Contents**
 
 1. [Design principles](#1-design-principles)
