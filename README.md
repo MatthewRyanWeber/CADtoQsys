@@ -9,6 +9,7 @@ It is in the **[Windows11](Windows11)** folder. One file: double-click it, pick 
 - **[15-second sizzle](docs/videos/CADtoQsys-Sizzle-15s.mp4)**: the app in 15 seconds.
 - **[Overview (2:46)](docs/videos/CADtoQsys-Overview.mp4)**: what the app does, from the drawing to the finished design: a run on a PDF bid set, the reports, and the design open in Q-SYS Designer.
 - **[Training (3:31)](docs/videos/CADtoQsys-Training.mp4)**: from the drawing to the finished design: a run on a PDF bid set, Review & fix (naming a device, connecting a wire), Save & run again, What Changed, Teach from past jobs, and the design open in Q-SYS Designer.
+- **[Start to finish, largest drawing (9:00)](docs/videos/CADtoQsys-Start-to-finish.mp4)**: one run, in real time, on a 212-page courthouse bid set with 6 Q-SYS Cores: no pages picked, every Core passes all 8 checks including the live Emulate check, then the reports and the design open in Q-SYS Designer.
 
 ## Before you run it: install these first
 
