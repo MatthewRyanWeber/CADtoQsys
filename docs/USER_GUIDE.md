@@ -68,17 +68,29 @@ The first time, Windows may say *"Windows protected your PC"*, because the exe i
    2 minutes.
 8. When it says **Done**, press **Open job folder**.
 
+![The window, filled in](screenshots/app-02-filled-in.png)
+
+![A run: the step it is on and the time left](screenshots/app-07-live-emulate-check.png)
+
+![Done: every check PASS](screenshots/app-08-done-all-pass.png)
+
 **If it stops**, a window says how to fix it: for example which pages of the PDF name a Q-SYS Core (PDF pages is filled
 in for you: press Run again), or that the equipment list gives a drawn tag such as `AV-DSP-1` as a Core 110F. Then press
 **Review & fix** and give that device the make `Q-SYS` and its model.
+
+![When it stops, it says how to fix it](screenshots/stop-02-how-to-fix.png)
 
 **Cancel or a crash loses nothing.** Press Run again: the steps it already finished are kept (the log says *kept from the
 last run*). A step runs again only when something it reads has changed: the drawing, PDF pages, the drawing style or the
 program itself.
 
+![Cancelled: press Run to pick up where it stopped](screenshots/big-04-cancelled.png)
+
 **A whole folder of drawings:** press **Run a folder...** and pick the folder. Each drawing gets its own job folder in the
 destination, and `CADtoQsys batch.csv` there lists each one with its result. Run the same folder again to redo only the
 drawings that did not finish.
+
+![Run a folder: one job folder per drawing, and the batch list](screenshots/batch-03-folder.png)
 
 ## 4. The job folder
 
@@ -99,6 +111,12 @@ drawings that did not finish.
 
 **Read in this order:** Summary, then What I Read, then Issues, then Decisions.
 
+![The job folder](screenshots/folder-1-job-folder.png)
+
+![The Reports folder](screenshots/folder-3-reports.png)
+
+![The Summary report: start here](screenshots/report-1-summary.png)
+
 ## 5. Reading the What I Read report
 
 Page 1 lists the totals and every numbered item. The pages after it are **your drawing, marked up**:
@@ -108,6 +126,10 @@ Page 1 lists the totals and every numbered item. The pages after it are **your d
 | **Green box** | Read: a device it recognised, or a port whose wire it followed to the other end |
 | **Orange box + number** | Read, but it does not know what the device is (not in its equipment list) |
 | **Red box / dot + number** | Not read: a wire end that reaches nothing it could find, or a name that looks like a device but was not linked to anything |
+
+![What I Read: the drawing marked up](screenshots/report-3-what-i-read-drawing.png)
+
+![What I Read: the numbered list](screenshots/report-2-what-i-read-list.png)
 
 Not everything red matters. A Bluetooth adapter, a TV or a network switch that is not part of the audio design shows up too.
 What matters is **audio devices and Core ports**. If a mic, speaker, amplifier or Core port is red, the design is missing it.
@@ -133,8 +155,16 @@ to answer. **Answer only the items that are wrong**; leave the rest.
 **Same for every SP-...**: when you answer one speaker (or mic, or amp), this box is ticked for you, so the same make and model
 goes to every device with the same tag on the drawing (SP-1 to SP-12 in one go). Untick it to answer only that one.
 
+![Review & fix: a device it did not recognise](screenshots/review-02-device.png)
+
+![The device answered](screenshots/review-03-device-answered.png)
+
+![An open wire end answered](screenshots/review-06-wire-answered.png)
+
 Press **Save & run again**. It learns your answers and **runs the drawing again by itself**. The new What I Read report should
 have fewer red items. Press Review & fix again for anything left.
+
+![What Changed after Save & run again](screenshots/report-9-what-changed.png)
 
 What happens to each answer:
 
@@ -147,6 +177,8 @@ Every change your answers make is listed in the Decisions report (rule R17), mar
 
 **Prefer Excel?** `Reports\<job> - Fix Sheet.csv` has the same items with the same numbers. Fill in the wrong rows, then in
 Review & fix press **Use a fix sheet from Excel instead...** and pick the file.
+
+![The fix sheet in Excel](screenshots/excel-1-fix-sheet.png)
 
 ## 7. Teaching it your company's drawings
 
@@ -168,6 +200,9 @@ There are two ways to teach a style:
 2. Press **Add a folder of jobs...** and pick the folder that holds your old jobs. Each job folder that has a drawing and a
    `.qsys` becomes one row: it pairs them by itself (a `.dwg` is preferred over a PDF; the newest `.qsys` is used).
    **Add one job...** picks a drawing and a `.qsys` by hand.
+
+   ![Teach from past jobs: three jobs found in a folder](screenshots/past-02-three-jobs.png)
+
 3. Check the list. Double-click a row to change its drawing or `.qsys`, or for a PDF the pages with the audio schematic.
 4. Press **Teach from N job(s)**. Each job is read like a new drawing (about a minute each) and compared with its finished
    design. It learns:
@@ -175,6 +210,8 @@ There are two ways to teach a style:
      Used after **one** past job.
    - which Core channel each drawn port really went to. Used once **two** past jobs agree, because one job can be an
      exception.
+
+![Teaching done: what it learned](screenshots/past-04-taught.png)
 
 The style is selected for you when it finishes: press **Run** on a new drawing.
 
@@ -193,6 +230,10 @@ copy that file to the same folder on their PC.
 | AEC rules | nothing before the AEC, correct reference path | see the Issues report |
 | QSC rules | names, Dante sizes, license, AEC channels vs the Core model | see the Issues report: usually a choice to make |
 | Live Emulate | the design runs in Designer and reads back as planned | see the Issues report |
+
+![The checks in the log](screenshots/app-06-checks.png)
+
+![The finished design in Q-SYS Designer](screenshots/designer-1-page1.png)
 
 A design that passes every check is a correct Q-SYS file that matches **what it read**. Whether it read everything is what the
 What I Read report is for.
@@ -217,6 +258,8 @@ What I Read report is for.
 | "NOT UPDATED (open in another program)" | close the PDF or the design in the other program, then Run again |
 | Wrong Core model | Review & fix: pick the Core's Device item, make `Q-SYS`, model for example `Core 110f` |
 | A step says it is taking longer than usual | large drawings take longer. It is still working |
+
+More pictures of every screen: [Every screen, step by step](SCREENSHOTS.md).
 
 ## 11. Questions people ask
 

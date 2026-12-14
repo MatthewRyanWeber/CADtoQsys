@@ -23,7 +23,7 @@ Windows 11. Runs on your PC: nothing is uploaded, and nothing is ever sent to a 
    video below took about 8 minutes).
 6. When it says **Done**, press **Open job folder**, open **Reports**, and read **Summary.pdf** first.
 
-Then read the **[User Guide](docs/USER_GUIDE.md)**: it explains every box in the window, every report and every check, and
+To see every screen first, look through **[Every screen, step by step](docs/SCREENSHOTS.md)**. Then read the **[User Guide](docs/USER_GUIDE.md)**: it explains every box in the window, every report and every check, and
 what to do when something goes wrong. New to some of the words? See [Words used in the guide](docs/USER_GUIDE.md#12-words-used-in-this-guide).
 
 ### Which drawings work
@@ -175,19 +175,23 @@ nothing to install, nothing to unzip. Double-click it:
 
 When you press Run the window shows **Starting...** with an **estimated time**, then which of the 13 steps is running (12 without the live check), the elapsed time and about how long is left. Step 1 (reading the drawing) is estimated from the drawing's file size. The estimate improves with every finished run on your PC. If a step runs well past its estimate, the window says it is still working. In testing a job took 45 seconds to 2 minutes with the live Emulate check.
 
-![CADtoQsys window, filled in](docs/screenshots/1-app-filled-in.png)
+**[Every screen, step by step: 54 screenshots](docs/SCREENSHOTS.md)**: the window at each stage of a run, the job folder,
+every report, the fix sheet in Excel, the design in Q-SYS Designer, Review & fix, Teach from past jobs, what it says when it
+stops, Run a folder, and a 212-page set with six Cores.
 
-![Finished run: every check PASS (v1.1 screenshot: v1.1 had seven checks, v1.2 has eight)](docs/screenshots/2-app-done-7-of-7-pass.png)
+![CADtoQsys window, filled in](docs/screenshots/app-02-filled-in.png)
+
+![Finished run: every check PASS](docs/screenshots/app-08-done-all-pass.png)
 
 The job folder it makes, with the design, the documents and the rules:
 
 | Job folder | Q-SYS Design | Reports |
 |---|---|---|
-| ![](docs/screenshots/3-job-folder.png) | ![](docs/screenshots/4-qsys-design-folder.png) | ![](docs/screenshots/5-reports-folder.png) |
+| ![](docs/screenshots/folder-1-job-folder.png) | ![](docs/screenshots/folder-2-qsys-design.png) | ![](docs/screenshots/folder-3-reports.png) |
 
-| Decisions report | Issues report |
-|---|---|
-| ![](docs/screenshots/6-decisions-pdf.png) | ![](docs/screenshots/7-issues-pdf.png) |
+| Summary | What I Read | Issues | Decisions |
+|---|---|---|---|
+| ![](docs/screenshots/report-1-summary.png) | ![](docs/screenshots/report-3-what-i-read-drawing.png) | ![](docs/screenshots/report-4-issues.png) | ![](docs/screenshots/report-5-decisions.png) |
 
 Two more reports start with what needs action:
 - **Summary** (one page): whether the design was built and passed its checks, the first ten things to deal with (failed checks, then the most urgent action items, then conflicts), and what each other report holds.
@@ -195,9 +199,13 @@ Two more reports start with what needs action:
 
 The generated `.qsys` opened in Q-SYS Designer 10.5.2:
 
-![Generated design in Q-SYS Designer](docs/screenshots/8-qsys-in-designer.png)
+![Generated design in Q-SYS Designer](docs/screenshots/designer-1-page1.png)
 
-Screenshots are from a test run of `CADtoQsys.exe` v1.1 on Windows 11 (2026-12-02) on a real AV drawing, renamed Job 1.
+Review & fix, the window for correcting what it read:
+
+![Review & fix: a device answered](docs/screenshots/review-03-device-answered.png)
+
+Screenshots are from CADtoQsys v1.2 on Windows 11 (2026-12-14), on public bid sets renamed by what they are.
 
 ## Command line (advanced)
 
@@ -231,6 +239,7 @@ CADtoQsys.exe tools\batch.py "C:\Drawings\Bid set" "C:\Jobs" --no-live [--style 
 
 ## Documentation
 
+- **[Every screen, step by step](docs/SCREENSHOTS.md)**: 54 screenshots of the app, the reports, Excel and Designer.
 - **[User Guide](docs/USER_GUIDE.md)**: start here. Install, first run, the job folder, the What I Read report, the fix
   sheet, teaching it your drawings, what each check means, troubleshooting, and the words used.
 - **[Training CADtoQsys on your drawings](docs/TRAINING.md)**: why it has to be trained, how training works, examples with
