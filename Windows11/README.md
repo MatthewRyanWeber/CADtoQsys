@@ -5,7 +5,7 @@
 Click the link above, or click **CADtoQsys.exe** in the file list above and then the **Download** button (top right of the file view).
 The same file is also on the [Releases page](https://github.com/MatthewRyanWeber/CADtoQsys/releases/latest).
 
-One file, about 217 MB: nothing to install, nothing to unzip. Double-click it, pick the **Source drawing** (`.dwg`, `.dxf`, `.pdf`)
+One file, about 222 MB: nothing to install, nothing to unzip. Double-click it, pick the **Source drawing** (`.dwg`, `.dxf`, `.pdf`)
 and the **Destination folder**, press **Run**, and watch the progress bar.
 When it says **Done**, press **Open job folder** and open `Reports\<job> - Summary.pdf` first.
 
@@ -20,6 +20,6 @@ CADtoQsys will not run until these two programs are installed. It checks for bot
 
 New to it? Follow the [Quick start](../README.md#quick-start-first-time), then the [User Guide](../docs/USER_GUIDE.md).
 
-SHA-256: `0c4ab2ffbf96aab165414c8c0ac62054838134b986955b1c43ab81e1c394d4af`
+SHA-256: `dbd60220fb026b7cecd2e2b4697eb60d711f2ed6dbf85d1b0aa12281bf7b1eea`
 
 Contact: Matthew Weber, www.The-Projects.org
