@@ -20,6 +20,6 @@ CADtoQsys will not run until these two programs are installed. It checks for bot
 
 New to it? Follow the [Quick start](../README.md#quick-start-first-time), then the [User Guide](../docs/USER_GUIDE.md).
 
-SHA-256: `dbd60220fb026b7cecd2e2b4697eb60d711f2ed6dbf85d1b0aa12281bf7b1eea`
+SHA-256: `57f632b9b9e1192854a3c8c2a091e80b50b797f88ad79186192d743216160b92`
 
 Contact: Matthew Weber, www.The-Projects.org

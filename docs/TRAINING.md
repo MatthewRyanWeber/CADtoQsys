@@ -1,6 +1,6 @@
 # Training CADtoQsys on your drawings
 
-CADtoQsys v1.2 can be **trained** on the way your company draws. This guide explains why that is needed, what training
+CADtoQsys v1.3 can be **trained** on the way your company draws. This guide explains why that is needed, what training
 does and does not do, and walks through real examples with pictures of the app and the fix sheet.
 
 Contents
@@ -40,7 +40,7 @@ were all of the same kind:
 | A Core 110f is drawn with the Core 8 Flex symbol (`FLEX 1-8`) | Ports are labelled `MIC/LINE IN 3`, `LINE OUT 2` |
 | Speakers are named by model | Speakers are tags only (`SP-1` to `SP-12`), the model is in a schedule |
 
-v1.2 does two things about this:
+v1.3 does two things about this:
 
 - **It reads the drawing itself**: lines, boxes and text, whoever drew it (dashed and dash-dot wires, wire hops, rotated
   sheets, equipment schedules). That gets most of a drawing right with no training at all.
